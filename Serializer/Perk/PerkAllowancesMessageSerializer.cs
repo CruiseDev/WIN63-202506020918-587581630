@@ -7,7 +7,6 @@ using Turbo.Core.Game.Players.Constants;
 using Turbo.Core.Packets.Messages;
 using Turbo.Packets.Outgoing.Perk;
 using Turbo.Packets.Serializers;
-using Turbo.WIN63202506020918587581630.Extensions;
 
 namespace Turbo.WIN63202506020918587581630.Serializer.Perk;
 
@@ -15,58 +14,31 @@ public class PerkAllowancesMessageSerializer () : AbstractSerializer<PerkAllowan
 {
     protected override void Serialize(IServerPacket packet, PerkAllowancesMessage message)
     {
-        packet.WriteInteger(13);
+        // Define the perk data with their requirement messages
+        var perkData = new[]
+        {
+            (PlayerPerkEnum.UseGuideTool, ""),
+            (PlayerPerkEnum.CallOnHelpers, ""),
+            (PlayerPerkEnum.MouseZoom, ""),
+            (PlayerPerkEnum.NavigatorPhaseTwo2014, ""),
+            (PlayerPerkEnum.HabboClubOfferBeta, ""),
+            (PlayerPerkEnum.VoteInCompetitions, ""),
+            (PlayerPerkEnum.Trade, "requirement.unfulfilled.no_trade_lock"),
+            (PlayerPerkEnum.BuilderAtWork, "requirement.unfulfilled.group_membership"),
+            (PlayerPerkEnum.NavigatorRoomThumbnailCamera, ""),
+            (PlayerPerkEnum.Camera, ""),
+            (PlayerPerkEnum.UnityTrade, "requirement.unfulfilled.citizenship_level_3"),
+            (PlayerPerkEnum.Citizen, ""),
+            (PlayerPerkEnum.JudgeChatReviews, "requirement.unfulfilled.helper_level_6")
+        };
 
-        packet.WriteString("USE_GUIDE_TOOL");
-        packet.WriteString("");
-        packet.WriteBoolean(message.UseGuideTool());
+        packet.WriteInteger(perkData.Length);
 
-        packet.WriteString("CALL_ON_HELPERS");
-        packet.WriteString("");
-        packet.WriteBoolean(message.CallOnHelpers());     
-        
-        packet.WriteString("MOUSE_ZOOM");
-        packet.WriteString("");
-        packet.WriteBoolean(message.MouseZoom());
-
-        packet.WriteString("NAVIGATOR_PHASE_TWO_2014");
-        packet.WriteString("");
-        packet.WriteBoolean(message.NavigatorPhaseTwo2014());      
-        
-        packet.WriteString("HABBO_CLUB_OFFER_BETA");
-        packet.WriteString("");
-        packet.WriteBoolean(message.HabboClubOfferBeta());
-
-        packet.WriteString("VOTE_IN_COMPETITIONS");
-        packet.WriteString("");
-        packet.WriteBoolean(message.VoteInCompetitions());
-
-        packet.WriteString("TRADE");
-        packet.WriteString("requirement.unfulfilled.no_trade_lock");
-        packet.WriteBoolean(message.Trade());
-
-        packet.WriteString("BUILDER_AT_WORK");
-        packet.WriteString("requirement.unfulfilled.group_membership");
-        packet.WriteBoolean(message.BuilderAtWork());       
-        
-        packet.WriteString("NAVIGATOR_ROOM_THUMBNAIL_CAMERA");
-        packet.WriteString("");
-        packet.WriteBoolean(message.NavigatorRoomThumbnailCamera());
-
-        packet.WriteString("CAMERA");
-        packet.WriteString("");
-        packet.WriteBoolean(message.Camera());        
-        
-        packet.WriteString("UNITY_TRADE");
-        packet.WriteString("requirement.unfulfilled.citizenship_level_3");
-        packet.WriteBoolean(message.UnityTrade());
-
-        packet.WriteString("CITIZEN");
-        packet.WriteString("");
-        packet.WriteBoolean(message.Citizen());
-
-        packet.WriteString("JUDGE_CHAT_REVIEWS");
-        packet.WriteString("requirement.unfulfilled.helper_level_6");
-        packet.WriteBoolean(message.JudgeChatReviews());
+        foreach (var (perk, requirementMessage) in perkData)
+        {
+            packet.WriteString(PlayerPerkExtensions.ToLegacyString(perk));
+            packet.WriteString(requirementMessage);
+            packet.WriteBoolean(message.PlayerPerks?.Contains(perk) ?? false);
+        }
     }
 }
