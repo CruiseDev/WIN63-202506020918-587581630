@@ -32,18 +32,21 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Reference Include="Turbo.Core">
-        <HintPath>..\..\Turbo\Turbo\bin\Debug\net8.0\Turbo.Core.dll</HintPath>
-      </Reference>
-      <Reference Include="Turbo.Furniture">
-        <HintPath>..\..\Turbo\Turbo\bin\Debug\net8.0\Turbo.Furniture.dll</HintPath>
-      </Reference>
-      <Reference Include="Turbo.Packets">
-        <HintPath>..\..\Turbo\Turbo\bin\Debug\net8.0\Turbo.Packets.dll</HintPath>
-      </Reference>
-      <Reference Include="Turbo.Rooms">
-        <HintPath>..\..\Turbo\Turbo\bin\Debug\net8.0\Turbo.Rooms.dll</HintPath>
-      </Reference>
+      <ProjectReference Include="..\Turbo.Catalog\Turbo.Catalog.csproj" />
+      <ProjectReference Include="..\Turbo.Core\Turbo.Core.csproj" />
+      <ProjectReference Include="..\Turbo.Database\Turbo.Database.csproj" />
+      <ProjectReference Include="..\Turbo.Events\Turbo.Events.csproj" />
+      <ProjectReference Include="..\Turbo.Furniture\Turbo.Furniture.csproj" />
+      <ProjectReference Include="..\Turbo.Inventory\Turbo.Inventory.csproj" />
+      <ProjectReference Include="..\Turbo.Navigator\Turbo.Navigator.csproj" />
+      <ProjectReference Include="..\Turbo.Networking\Turbo.Networking.csproj" />
+      <ProjectReference Include="..\Turbo.Packets\Turbo.Packets.csproj" />
+      <ProjectReference Include="..\Turbo.Players\Turbo.Players.csproj" />
+      <ProjectReference Include="..\Turbo.Plugins\Turbo.Plugins.csproj" />
+      <ProjectReference Include="..\Turbo.Rooms\Turbo.Rooms.csproj" />
+      <ProjectReference Include="..\Turbo.Security\Turbo.Security.csproj" />
+      <ProjectReference Include="..\Turbo.Utils\Turbo.Utils.csproj" />
+      <ProjectReference Include="..\Turbo\Turbo.Main.csproj" />
     </ItemGroup>
 
     <Target Name="CopyMainLibrary" AfterTargets="Build">
@@ -51,10 +54,6 @@
         <MakeDir Directories="$(PluginOutputPath)" />
         <!-- Copy the main library to the specified output path -->
         <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(PluginOutputPath)" />
-    </Target>
-
-    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-      <Exec Command="xcopy /Y &quot;$(TargetDir)$(TargetFileName)&quot; &quot;D:\dark_\Code\Turbo\Turbo\plugins&quot;" />
     </Target>
 
 </Project>

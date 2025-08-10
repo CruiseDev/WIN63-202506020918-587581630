@@ -1,5 +1,4 @@
-﻿using Turbo.Core.Database.Entities.Room;
-using Turbo.Core.Game.Rooms.Mapping;
+﻿using Turbo.Core.Game.Rooms.Mapping;
 using Turbo.Core.Packets.Messages;
 using Turbo.Packets.Outgoing.Room.Layout;
 using Turbo.Packets.Serializers;
